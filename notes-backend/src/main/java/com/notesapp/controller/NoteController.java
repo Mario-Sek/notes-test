@@ -70,4 +70,12 @@ public class NoteController {
     public List<Note> getNotesByTag(@PathVariable String tagName) {
         return noteService.getNotesByTag(tagName);
     }
+
+    @GetMapping("/deployment-check")
+    public Map<String, String> deploymentCheck() {
+        return Map.of(
+                "status", "success",
+                "version", "backend-v2"
+        );
+    }
 }
