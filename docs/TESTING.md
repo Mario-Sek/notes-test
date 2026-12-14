@@ -20,7 +20,7 @@ Pop-Location
 docker stop notes-ci-db-5433
 ```
 
-Expect Maven to report two passing tests and `BUILD SUCCESS`. The unit test checks tag reuse. The API test exercises note CRUD, search, and tag filtering using PostgreSQL.
+Expect Maven to report four passing Java tests and `BUILD SUCCESS`. The unit test checks tag reuse. The API test exercises note CRUD, search, and tag filtering using PostgreSQL. The two migration cases cover a fresh schema and a populated schema made using the old Hibernate layout. See [Database migrations](DATABASE_MIGRATIONS.md) for the upgrade and demo steps.
 
 IntelliJ shows a sentence for each Java test in its Run panel. To quiet the Byte Buddy and class-sharing warnings in a local JUnit run, open **Run → Edit Configurations → Modify options → Add VM options** and enter `-XX:+EnableDynamicAgentLoading -Xshare:off` for that test configuration.
 

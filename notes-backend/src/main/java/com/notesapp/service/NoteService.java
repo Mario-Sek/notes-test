@@ -44,6 +44,10 @@ public class NoteService {
                 .map(existingNote -> {
                     existingNote.setTitle(noteDetails.getTitle());
                     existingNote.setContent(noteDetails.getContent());
+                    // Older clients omit category. An explicit null still clears it.
+                    if (noteDetails.hasCategoryUpdate()) {
+                        existingNote.setCategory(noteDetails.getCategory());
+                    }
 
                     // Clear existing tags
                     existingNote.getTags().clear();
