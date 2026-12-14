@@ -30,6 +30,12 @@ public class Note {
     @Column(columnDefinition = "TEXT")
     private String content;
 
+    @Size(max = 255)
+    private String category;
+
+    @Transient
+    private boolean categoryProvided;
+
     @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(name = "note_tags",
             joinColumns = @JoinColumn(name = "note_id"),
@@ -61,6 +67,15 @@ public class Note {
 
     public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
+
+    public String getCategory() { return category; }
+
+    public void setCategory(String category) {
+        this.category = category;
+        this.categoryProvided = true;
+    }
+
+    public boolean hasCategoryUpdate() { return categoryProvided; }
 
     public Set<Tag> getTags() { return tags; }
     public void setTags(Set<Tag> tags) { this.tags = tags; }

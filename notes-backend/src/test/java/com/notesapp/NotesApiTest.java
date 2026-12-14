@@ -13,11 +13,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = {
-        // Use only a dedicated local test database because Hibernate recreates its tables.
-        "spring.datasource.url=jdbc:postgresql://127.0.0.1:5433/notes_ci",
+        // Keep API data separate from the migration test schemas.
+        "spring.datasource.url=jdbc:postgresql://127.0.0.1:5433/notes_ci?currentSchema=notes_api_test",
         "spring.datasource.username=notes_ci",
         "spring.datasource.password=notes_ci",
-        "spring.jpa.hibernate.ddl-auto=create-drop",
+        "spring.flyway.default-schema=notes_api_test",
         "spring.web.cors.allowed-origins=http://localhost:3000"
 })
 @AutoConfigureMockMvc
@@ -31,7 +31,7 @@ class NotesApiTest {
         String response = mvc.perform(post("/api/notes").contextPath("/api")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"title":"Study","content":"Review CI","tags":[{"name":"school"}]}
+                                {"title":"Study","content":"Review CI","category":"College","tags":[{"name":"school"}]}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tags[0].name").value("school"))
@@ -52,7 +52,8 @@ class NotesApiTest {
                 .andExpect(status().isOk());
         mvc.perform(get("/api/notes/{id}", id).contextPath("/api"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.title").value("Updated"));
+                .andExpect(jsonPath("$.title").value("Updated"))
+                .andExpect(jsonPath("$.category").value("College"));
         mvc.perform(delete("/api/notes/{id}", id).contextPath("/api"))
                 .andExpect(status().isOk());
         mvc.perform(get("/api/notes/{id}", id).contextPath("/api"))
